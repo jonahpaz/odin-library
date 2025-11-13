@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="page">
+        <header><h1>My library</h1></header>
+        <div>
+            <span>Do You want to add a book?</span>
+            <button id="open-dia-b">Add</button>
+            <dialog class="dialog">
+                <form method="dialog" class="form" id="form">
+                    <div class="input-area">    
+                        <input id="title-input" 
+                               name="title-input" 
+                               type="text" required 
+                               placeholder="">
+                        <label for="title-input">Title</label>
+                    </div>
+                    <div class="input-area">    
+                        <input id="author-input" 
+                               name="author-input" 
+                               type="text" required 
+                               placeholder="">
+                        <label for="author-input">Author</label>
+                    </div>
+                    <div class="input-area">    
+                        <input id="year-input" 
+                               name="year-input" 
+                               type="tel" required 
+                               pattern="^(\d{1,4}( B\.C\.)?)$" 
+                               title="Only numbers and optionally ' B.C.'." 
+                               placeholder="">
+                        <label for="year-input">Year</label>
+                    </div>
+                    <div class="input-area">    
+                        <input id="pages-input"
+                               name="pages-input" 
+                               type="tel" required 
+                               pattern="^\d{2,4}$" 
+                               title="Only numbers between 10 and 9999" 
+                               placeholder="">
+                        <label for="pages-input">Pages</label>
+                    </div>
+                    <fieldset>
+                        <legend>Have you read it?</legend>
+                        <div class="radio-area">
+                            <input type="radio" 
+                                    id="no-status" 
+                                    name="status-input" 
+                                    value="no" checked>
+                            <label for="no-status" class="radio-label">No</label>
+                        </div>
+                        <div class="radio-area">
+                            <input type="radio" 
+                                        id="yes-status" 
+                                        name="status-input" 
+                                        value="yes">
+                            <label for="yes-status" class="radio-label">Yes</label>
+                        </div>
+                    </fieldset>
+                    <div class="buttons-form">
+                        <button id="add-dia-b" type="submit">Add</button>
+                        <button id="cancel-dia-b">Cancel</button>
+                    </div>
+                </form>
+            </dialog>
+        </div>
+        <div class="container">
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+:root{
+    --dark-color: #5e2510;
+    --low-op-dark-color: #5e251098;
+    --light-color: rgb(197, 255, 255);
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    outline: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: var(--dark-color);
+}
+
+body {
+    min-height: 100vh;
+    width: ;
+    display: grid;
+    justify-content: center;
+}
+
+.page {
+    background-color: var(--light-color);
+    width: clamp(24rem, 100vw, 50rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    align-self: center;
+    padding: 3rem 0 3rem 0;
+    text-shadow: 2px 2px 3px var(--low-op-dark-color);
+}
+
+.page header + div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.page > div > button {
+    padding: 0.5rem 0.8rem;
+    border: 2px solid var(--low-op-dark-color);
+    border-radius: 0.5rem;
+}
+.page > div > button:active{
+    box-shadow: inset 1px 1px 1px var(--dark-color);
+}
+.page > div >button:focus {
+    border: 2px solid blue;
+}
+
+.dialog {
+    place-self: center;
+    background-color: var(--light-color);
+    padding: 1.5rem;
+    border: 1px solid --dark-color;
+    border-radius: 0.5rem;
+}
+.dialog .form {
+    display: grid;
+    gap: 1.7rem;
+    justify-items: end;
+
+    .input-area {
+        position: relative;
+    }
+    .input-area label {
+        position: absolute;
+        opacity: 0.70;
+        left: 0.7rem;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: 250ms;
+
+    }
+    .input-area input:focus ~ label,
+    .input-area input:not(:placeholder-shown) ~ label {
+        opacity: 1;
+        top: -0.6rem;
+        font-size: 0.85rem;
+    }
+
+    input {
+        padding: 0.1rem 0.7rem;
+        border: 2px solid var(--low-op-dark-color);
+        border-radius: 0.3rem;
+        padding-left: 0.5rem;
+    }
+
+    input:focus,
+    input:active {
+        border: 2px solid blue;
+        box-shadow: 1.5px 1.5px 3.5px var(--low-op-dark-color);
+    }
+    input:valid {
+        border: 2px solid green;
+    }
+    input:not(:placeholder-shown, :focus):invalid {
+    border: 2px solid rgb(255, 0, 0);
+    }
+
+    fieldset {
+        grid-row: 5/6;
+        border: none;
+        width: 100%;
+        justify-self: center;
+        padding: 1.2rem 1rem 0 1rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: end;
+    }
+
+    fieldset .radio-label {
+        border: 2px solid var(--low-op-dark-color);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        transition: 250ms;
+    }
+    fieldset input:checked ~ .radio-label {
+        background-color: var(--dark-color);
+        color: var(--light-color);
+    }
+    fieldset input{
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    input:focus ~ .radio-label {
+        border: 2px solid blue;
+        box-shadow: 3px 3px 4px var(--low-op-dark-color);
+    }
+
+
+    .buttons-form {
+    grid-row: 6/7;
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+    align-items: center;
+    }
+    button {
+        padding: 0.3rem 0.5rem;
+        border-radius: 0.3rem;
+        border: 2px solid var(--low-op-dark-color);
+    }
+    button:active {
+        box-shadow: inset 1px 1px 2px var(--low-op-dark-color);
+    } 
+    button:focus {
+        border: 2px solid blue;
+    }
+}
+
+
+.container {
+    width: 100%;
+    padding: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+}
+
+.card {
+    border: 2px solid var(--low-op-dark-color);
+    box-shadow: 3px 3px 3px var(--low-op-dark-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem 2rem;
+    grid-template-areas: 
+        "title title"
+        "author year"
+        "pages buttons"
+}
+.title {
+    grid-area: title;
+    justify-self: center;
+    text-align: center;
+}
+.author {
+    grid-area: author;
+    justify-self: end;
+    text-align: end;
+}
+.year {
+    grid-area: year;
+}
+.pages {
+    grid-area: pages;
+    justify-self: end;
+    text-align: end;
+}
+.buttons {
+    grid-area: buttons;
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+    align-items: center;
+}
+.remove-b {
+    padding: 0.3rem 0.5rem;
+    border: 2px solid var(--low-op-dark-color);
+    border-radius: 0.5rem;
+}
+.remove-b:active{
+    box-shadow: inset 1px 1px 2px var(--dark-color);
+}
+.remove-b:focus {
+    border: 2px solid blue;
+}
+.card label {
+    padding: 0.3rem 0.5rem;
+    border: 2px solid var(--low-op-dark-color);
+    border-radius: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.card label:has(input:focus) {
+    border: 2px solid blue;
+}
