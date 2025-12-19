@@ -1,16 +1,32 @@
 const myLibrary = [];
 
-function Book(title, author, year, pages, status) {
-    this.title = title;
-    this.author = author;
-    this.year = year;
-    this.pages = pages;
-    this.status = status;
-    this.idNumber = crypto.randomUUID();
+// function Book(title, author, year, pages, status) {
+//     this.title = title;
+//     this.author = author;
+//     this.year = year;
+//     this.pages = pages;
+//     this.status = status;
+//     this.idNumber = crypto.randomUUID();
+// }
+// Book.prototype.toggleStatus = function() {
+//     this.status = !this.status;
+// }
+//Odin Project Update:  Refactor the constructor function to a Class
+
+class Book {
+    constructor(title, author, year, pages, status) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.pages = pages;
+        this.status = status;
+        this.idNumber = crypto.randomUUID();
+    }
+    toggleStatus() {
+        this.status = !this.status;
+    }
 }
-Book.prototype.toggleStatus = function() {
-    this.status = !this.status;
-}
+
 
 function addBookToLybrary (title, author, year, pages, status) {
     let book = new Book(title, author, year, pages, status);
