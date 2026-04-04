@@ -28,7 +28,7 @@ class Book {
 }
 
 
-function addBookToLybrary (title, author, year, pages, status) {
+function addBookToLibrary (title, author, year, pages, status) {
     let book = new Book(title, author, year, pages, status);
     myLibrary.push(book);
 }
@@ -72,7 +72,7 @@ function createNewCard(event) {
     let status = yesStatus.checked;
     let book = new Book(title, author, year, pages, status);
     if (title && author && year && pages) {
-        addBookToLybrary(title, author, year, pages, status);
+        addBookToLibrary(title, author, year, pages, status);
         createCard(book);
         form.reset();
         dialog.close();
@@ -143,7 +143,7 @@ function createCard(book) {
 }
 
 
-addBookToLybrary("Perfume: The Story of a Murderer", "Patrick Süskind", 1985, 263, true);
-addBookToLybrary("The Shining", "Stephen King", 1977, 497, true);
-addBookToLybrary("The Case of Charles Dexter Ward", "H.P. Lovecraft", 1941, 128, true)
+addBookToLibrary("Perfume: The Story of a Murderer", "Patrick Süskind", 1985, 263, true);
+addBookToLibrary("The Shining", "Stephen King", 1977, 497, true);
+addBookToLibrary("The Case of Charles Dexter Ward", "H.P. Lovecraft", 1941, 128, true)
 myLibrary.forEach((book) => createCard(book));
