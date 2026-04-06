@@ -11,7 +11,7 @@
     <div class="page">
         <header><h1>My library</h1></header>
         <div>
-            <span>Do You want to add a book?</span>
+            <span>Do you want to add a book?</span>
             <button id="open-dia-b">Add</button>
             <dialog class="dialog">
                 <form method="dialog" class="form" id="form">
@@ -41,9 +41,8 @@
                     <div class="input-area">    
                         <input id="pages-input"
                                name="pages-input" 
-                               type="tel" required 
-                               pattern="^\d{2,4}$" 
-                               title="Only numbers between 10 and 9999" 
+                               type="number" required 
+                               min= "10"
                                placeholder="">
                         <label for="pages-input">Pages</label>
                     </div>
@@ -73,6 +72,7 @@
         </div>
         <div class="container">
         </div>
+        <button id="restore">Restore default books</button>
     </div>
 </body>
 </html>

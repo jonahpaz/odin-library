@@ -1,7 +1,11 @@
 :root{
-    --dark-color: #5e2510;
-    --low-op-dark-color: #5e251098;
-    --light-color: rgb(197, 255, 255);
+    --darkest-color: black;
+    --dark-color: rgb(92, 0, 74);
+    --light-color: rgb(219, 0, 175);
+    --lightest-color: #00ffdd;
+    --active-color: rgb(0, 183, 255);
+    --valid-color: #40ff00;
+    --invalid-color: rgb(255, 47, 0);
 }
 
 * {
@@ -10,19 +14,20 @@
     margin: 0;
     background-color: transparent;
     outline: none;
+    border: none;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color: var(--dark-color);
+    color: var(--lightest-color);
 }
 
 body {
+    background-color: var(--darkest-color);
     min-height: 100vh;
-    width: ;
     display: grid;
     justify-content: center;
 }
 
 .page {
-    background-color: var(--light-color);
+    background-color: var(--darkest-color);
     width: clamp(24rem, 100vw, 50rem);
     display: flex;
     flex-direction: column;
@@ -32,7 +37,7 @@ body {
 header {
     align-self: center;
     padding: 3rem 0 3rem 0;
-    text-shadow: 2px 2px 3px var(--low-op-dark-color);
+    text-shadow: 2px 2px 3px var(--light-color);
 }
 
 .page header + div {
@@ -42,30 +47,72 @@ header {
 }
 .page > div > button {
     padding: 0.5rem 0.8rem;
-    border: 2px solid var(--low-op-dark-color);
+    border: 2px solid var(--darkest-color);
     border-radius: 0.5rem;
-}
-.page > div > button:active{
-    box-shadow: inset 1px 1px 1px var(--dark-color);
-}
-.page > div >button:focus {
-    border: 2px solid blue;
 }
 
+
+button {
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.3rem;
+    border: 2px solid var(--darkest-color);
+    transition: 0.2s;
+}
+button:active {
+    box-shadow: inset 1px 1px 0.3rem rgba(0, 0, 0, 0.5);
+    transform: scale(0.96);
+}
+#restore {
+    background-color: var(--dark-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+}
+
+
+input:not([type="radio"]) {
+    padding: 0.1rem 0.7rem;
+    border-radius: 0.3rem;
+    padding-left: 0.5rem;
+}
+input[type="radio"] {
+    background-color: #40ff00;
+}
+
+input:focus,
+input:active,
+button:active,
+button:focus,
+label:has(input:focus),
+input:checked:focus + label {
+    outline: 2px solid var(--active-color);
+}
+input:valid {
+    outline: 2px solid var(--valid-color);
+}
+input:not(:placeholder-shown, :focus):invalid {
+outline: 2px solid var(--invalid-color);
+}
 .dialog {
     place-self: center;
-    background-color: var(--light-color);
+    background-color: var(--dark-color);
     padding: 1.5rem;
-    border: 1px solid --dark-color;
     border-radius: 0.5rem;
+    &::backdrop {
+        background-color: var(--darkest-color);
+        opacity: 0.5;
+    }
 }
 .dialog .form {
     display: grid;
     gap: 1.7rem;
-    justify-items: end;
 
     .input-area {
+        width: 100%;
         position: relative;
+        input {
+            width: 100%;
+        }
     }
     .input-area label {
         position: absolute;
@@ -83,24 +130,7 @@ header {
         font-size: 0.85rem;
     }
 
-    input {
-        padding: 0.1rem 0.7rem;
-        border: 2px solid var(--low-op-dark-color);
-        border-radius: 0.3rem;
-        padding-left: 0.5rem;
-    }
 
-    input:focus,
-    input:active {
-        border: 2px solid blue;
-        box-shadow: 1.5px 1.5px 3.5px var(--low-op-dark-color);
-    }
-    input:valid {
-        border: 2px solid green;
-    }
-    input:not(:placeholder-shown, :focus):invalid {
-    border: 2px solid rgb(255, 0, 0);
-    }
 
     fieldset {
         grid-row: 5/6;
@@ -114,22 +144,18 @@ header {
     }
 
     fieldset .radio-label {
-        border: 2px solid var(--low-op-dark-color);
+        border: 2px solid var(--darkest-color);
         padding: 0.5rem 1rem;
         border-radius: 0.5rem;
         transition: 250ms;
     }
     fieldset input:checked ~ .radio-label {
-        background-color: var(--dark-color);
-        color: var(--light-color);
+        background-color: var(--lightest-color);
+        color: var(--darkest-color);
     }
     fieldset input{
         opacity: 0;
         transform: scaleX(0);
-    }
-    input:focus ~ .radio-label {
-        border: 2px solid blue;
-        box-shadow: 3px 3px 4px var(--low-op-dark-color);
     }
 
 
@@ -140,17 +166,6 @@ header {
     gap: 1rem;
     align-items: center;
     }
-    button {
-        padding: 0.3rem 0.5rem;
-        border-radius: 0.3rem;
-        border: 2px solid var(--low-op-dark-color);
-    }
-    button:active {
-        box-shadow: inset 1px 1px 2px var(--low-op-dark-color);
-    } 
-    button:focus {
-        border: 2px solid blue;
-    }
 }
 
 
@@ -160,11 +175,12 @@ header {
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    transition: 0.25s;
 }
 
 .card {
-    border: 2px solid var(--low-op-dark-color);
-    box-shadow: 3px 3px 3px var(--low-op-dark-color);
+    background-color: var(--dark-color);
+    box-shadow: 3px 3px 3px var(--darkest-color);
     border-radius: 0.5rem;
     padding: 1rem;
     display: grid;
@@ -172,7 +188,16 @@ header {
     grid-template-areas: 
         "title title"
         "author year"
-        "pages buttons"
+        "pages buttons";
+
+    transition: 0.25s;
+    max-height: 13rem;
+    overflow: hidden;
+    &.is-removing {
+        max-height: 0;
+        padding: 0;
+        margin: 0;
+    }
 }
 .title {
     grid-area: title;
@@ -199,25 +224,23 @@ header {
     gap: 1rem;
     align-items: center;
 }
+button, input:not([type="checkbox"]), label:has(input) {
+    background-color: var(--darkest-color);
+    border: 2px solid var(--darkest-color);
+}
+#open-dia-b {
+    background-color: var(--dark-color);
+}
 .remove-b {
     padding: 0.3rem 0.5rem;
-    border: 2px solid var(--low-op-dark-color);
     border-radius: 0.5rem;
 }
-.remove-b:active{
-    box-shadow: inset 1px 1px 2px var(--dark-color);
-}
-.remove-b:focus {
-    border: 2px solid blue;
-}
+
 .card label {
     padding: 0.3rem 0.5rem;
-    border: 2px solid var(--low-op-dark-color);
     border-radius: 0.5rem;
     display: flex;
     gap: 0.5rem;
     align-items: center;
 }
-.card label:has(input:focus) {
-    border: 2px solid blue;
-}
+
